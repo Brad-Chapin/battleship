@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battleship</title>
+<script defer src="main.js"></script></head>
+<body>
+    <div id="main-container">
+        <form id="player-select">
+            <label for="playerOne">Player One</label>
+            <input type="text" id="playerOne" placeholder="Enter Name" required>
+            <label for="playerTwo">Player Two:</label>
+            <input type="text" id="playerTwo" placeholder="Type 'computer' for AI." required>
+            <button type="submit">New Game</button>
+        </form>
+        <div id="game-arena" style="display: none;">
+            <h2 id="turn-indicator">Setup Phase</h2>
+            <div id="game-over-screen" style="display: none; text-align: center; margin-bottom: 20px;">
+                <button type="button" id="reset-game-btn" style="padding: 10px 20px; font-size: 1.1rem; cursor: pointer;">
+                Play Again</button>
+            </div>
+
+            <div id="placement-controls" style="text-align: center; margin-bottom: 25px;">
+                <h3 id="placement-instructions">Place your Carrier (Length: 5)</h3>
+                <button type="button" id="toggle-axis-btn" data-axis="horizontal" style="padding: 8px 16px; cursor: pointer;">
+                Axis: Horizontal
+            </button>
+            <h3>Click a ship to select it, and click the board to place it.</h3>
+                <div id="ships-dock" style="display: flex; justify-content: center; gap: 15px; margin-top: 10px;">
+                    <div class="draggable-ship" data-name="Carrier" data-length="5">Carrier (5)</div>
+                    <div class="draggable-ship" data-name="Battleship" data-length="4">Battleship (4)</div>
+                    <div class="draggable-ship" data-name="Destroyer" data-length="3">Destroyer (3)</div>
+                    <div class="draggable-ship" data-name="Submarine" data-length="3">Submarine (3)</div>
+                    <div class="draggable-ship" data-name="Patrol Boat" data-length="2">Patrol Boat (2)</div>
+                </div>
+            </div>
+             <div id="pass-device-screen" style="display: none; text-align: center; background-color: #f8f9fa; padding: 30px; border-radius: 8px; border: 2px dashed #007bff; margin: 20px 0;">
+                <h2 id="pass-instructions">Pass the device to Player 2!</h2>
+                <p>Make sure your opponent cannot see your screen layout tracks.</p>
+                 <button type="button" id="confirm-pass-btn" style="padding: 12px 24px; font-size: 1.1rem; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                I Am Ready (Reveal Board)
+                </button>
+            </div>
+
+            <div id="boards-container">
+                <div id="player-wrapper">
+                    <h3>Your Fleet</h3>
+                    <div id="player-board" class="grid-10x10"></div>
+                </div>
+                <div id="enemy-wrapper">
+                    <h3>Target Radar</h3>
+                    <div id="enemy-board" class="grid-10x10"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
